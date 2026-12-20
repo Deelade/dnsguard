@@ -1,0 +1,35 @@
+{
+  "domain": "lookup.test",
+  "records": [
+    {
+      "type": "TXT",
+      "name": "lookup.test",
+      "value": "v=spf1 include:a.lookup.test include:b.lookup.test include:c.lookup.test include:d.lookup.test include:e.lookup.test include:f.lookup.test include:g.lookup.test include:h.lookup.test include:i.lookup.test include:j.lookup.test include:k.lookup.test -all"
+    },
+    {
+      "type": "TXT",
+      "name": "_dmarc.lookup.test",
+      "value": "v=DMARC1; p=quarantine; rua=mailto:dmarc@lookup.test"
+    },
+    {
+      "type": "TXT",
+      "name": "s1._domainkey.lookup.test",
+      "value": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvzMKycNIw7RGtThREmcNeCroMLBYQUmjpCtbPZVYZeyiPJL6JSJ7XCDFMKhVvSZ/PQX8z2mhv/tECUaquB/lQsf3RAyml0hEsSDfv0QxeFhj/2B5/dXm84Hv9FN8bMJM02tjtmME7VnRjmdwK8Hw5RGHiLgQnrW+Xz8K3/Rg0acT24LKXREVRmkp9Zw5v/xZYvTpiRQO124Fji/7UtQatuuhpQ/c0vW4LXjSVWptVHI4NDn75sTLf/qRv44ewh4nooQTsGoEv+uW8BSj/xD+7pr4LNOGHrIMA9XuUW93WpUrUODjpIsuyJi6CI1jKdDSvF8/nbWFLvfLiXU6k6CAGwIDAQAB"
+    },
+    {
+      "type": "MX",
+      "name": "lookup.test",
+      "value": "10 mail.lookup.test"
+    },
+    {
+      "type": "A",
+      "name": "mail.lookup.test",
+      "value": "203.0.113.30"
+    },
+    {
+      "type": "CAA",
+      "name": "lookup.test",
+      "value": "0 issue \"letsencrypt.org\""
+    }
+  ]
+}

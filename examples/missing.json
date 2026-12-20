@@ -1,0 +1,15 @@
+{
+  "domain": "nospf.example",
+  "records": [
+    {
+      "type": "MX",
+      "name": "nospf.example",
+      "value": "10 mail.nospf.example"
+    },
+    {
+      "type": "A",
+      "name": "mail.nospf.example",
+      "value": "203.0.113.20"
+    }
+  ]
+}

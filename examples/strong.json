@@ -1,0 +1,40 @@
+{
+  "domain": "example.com",
+  "records": [
+    {
+      "type": "TXT",
+      "name": "example.com",
+      "value": "v=spf1 include:_spf.example.com -all"
+    },
+    {
+      "type": "TXT",
+      "name": "_spf.example.com",
+      "value": "v=spf1 ip4:203.0.113.0/24 ip4:198.51.100.0/24 -all"
+    },
+    {
+      "type": "TXT",
+      "name": "_dmarc.example.com",
+      "value": "v=DMARC1; p=reject; rua=mailto:dmarc@example.com; pct=100"
+    },
+    {
+      "type": "TXT",
+      "name": "s1._domainkey.example.com",
+      "value": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvzMKycNIw7RGtThREmcNeCroMLBYQUmjpCtbPZVYZeyiPJL6JSJ7XCDFMKhVvSZ/PQX8z2mhv/tECUaquB/lQsf3RAyml0hEsSDfv0QxeFhj/2B5/dXm84Hv9FN8bMJM02tjtmME7VnRjmdwK8Hw5RGHiLgQnrW+Xz8K3/Rg0acT24LKXREVRmkp9Zw5v/xZYvTpiRQO124Fji/7UtQatuuhpQ/c0vW4LXjSVWptVHI4NDn75sTLf/qRv44ewh4nooQTsGoEv+uW8BSj/xD+7pr4LNOGHrIMA9XuUW93WpUrUODjpIsuyJi6CI1jKdDSvF8/nbWFLvfLiXU6k6CAGwIDAQAB"
+    },
+    {
+      "type": "MX",
+      "name": "example.com",
+      "value": "10 mail.example.com"
+    },
+    {
+      "type": "A",
+      "name": "mail.example.com",
+      "value": "203.0.113.10"
+    },
+    {
+      "type": "CAA",
+      "name": "example.com",
+      "value": "0 issue \"letsencrypt.org\""
+    }
+  ]
+}
