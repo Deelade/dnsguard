@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo audit strong zone (expected exit code 0)
+        run: python -m dnsguard audit examples/strong.json --format text
+      - name: Demo audit weak DKIM zone (expected exit code 1)
+        run: |
+          set +e
+          python -m dnsguard audit examples/weak-dkim.json --format text
+          code=$?
+          test "$code" -eq 1
+      - name: Demo audit lookups zone as JSON (expected exit code 1)
+        run: |
+          set +e
+          python -m dnsguard audit examples/lookups.json --format json -o "${RUNNER_TEMP}/dnsguard.json"
+          code=$?
+          test "$code" -eq 1
+          test -s "${RUNNER_TEMP}/dnsguard.json"
+      - name: Demo audit missing zone with low threshold (expected exit code 1)
+        run: |
+          set +e
+          python -m dnsguard audit examples/missing.json --min-severity low > /dev/null
+          code=$?
+          test "$code" -eq 1
+      - name: Demo rules listing
+        run: python -m dnsguard rules > /dev/null
